@@ -1,0 +1,24 @@
+/* Opt in on the admin root. Keep assets next to this stylesheet. */
+:root[data-nocturne-admin]{
+ --nh-wall:url("./night.webp");--nh-surface:#121217cf;--nh-line:#b4956647;
+ --nh-ink:#eae7e4;--nh-dim:#bab4ad;--nh-gold:#d8b579;--nh-alert:#fa8795;--nh-blue:#86bfff;
+ --nh-base:#09090c;--nh-veil:#09090c85;color-scheme:dark
+}
+:root[data-nocturne-admin=light]{
+ --nh-wall:url("./day.webp");--nh-surface:#faf5e9da;--nh-line:#8a674252;
+ --nh-ink:#2a2220;--nh-dim:#68584a;--nh-gold:#82571e;--nh-alert:#962539;--nh-blue:#22527f;
+ --nh-base:#efe8d8;--nh-veil:#efe8d859;color-scheme:light
+}
+[data-nocturne-admin] body{
+ color:var(--nh-ink);
+ background:linear-gradient(var(--nh-veil),var(--nh-veil)),url("./watch.avif") 46% bottom/auto 56vh no-repeat,var(--nh-wall) 70% center/cover no-repeat var(--nh-base);
+ background-attachment:fixed
+}
+[data-nocturne-admin] :is(.card,.panel,.sidebar,.nh-glass){
+ background:var(--nh-surface);border:1px solid var(--nh-line);border-radius:6px;
+ color:var(--nh-ink);backdrop-filter:blur(12px)
+}
+[data-nocturne-admin] :is(.card,.panel,.sidebar,.nh-glass) h2{color:var(--nh-gold);font-family:Georgia,"Songti SC",serif}
+[data-nocturne-admin] .nh-alert{color:var(--nh-alert)}
+[data-nocturne-admin] .nh-selected{color:var(--nh-blue)}
+@media(max-width:720px){[data-nocturne-admin] body{background-attachment:scroll}}

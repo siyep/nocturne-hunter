@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "eco": {
+      "type": "boolean",
+      "title": "节能模式（静态巡夜）",
+      "default": false
+    },
+    "art": {
+      "type": "string",
+      "title": "插画清晰度",
+      "enum": ["auto", "small", "preview"],
+      "default": "auto"
+    },
+    "dust": { "type": "boolean", "title": "月光微尘", "default": true },
+    "expiry": { "type": "boolean", "title": "火漆到期提醒", "default": true },
+    "glass": { "type": "boolean", "title": "顶栏磨砂玻璃", "default": true }
+  }
+}
