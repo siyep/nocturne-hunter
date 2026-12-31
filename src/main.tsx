@@ -62,8 +62,8 @@ function WatchPost({
       </div>
       {h.fields.resourceValues && <Bars node={n} />}
       <div className="rates">
-        <span>↓ {f.speed(n.net.inSpeed).text}</span>
-        <span>↑ {f.speed(n.net.outSpeed).text}</span>
+        <span>↓ {f.speed(n.net.outSpeed).text}</span>
+        <span>↑ {f.speed(n.net.inSpeed).text}</span>
         {h.fields.uptime && (
           <small>{f.uptime(n.uptime, { style: "home" }).text}</small>
         )}
@@ -126,7 +126,7 @@ const Home = memo(function Home({ cfg, night }: Props) {
               {o?.online ?? "—"}
               <small> / {o?.total ?? "—"}</small>
             </div>
-            {[o?.speed.in, o?.speed.out].map((v, i) => (
+            {[o?.speed.out, o?.speed.in].map((v, i) => (
               <div key={i}>
                 <small>{i ? "↑ 上行" : "↓ 下行"}</small>
                 {ds.format.speed(v).num}
