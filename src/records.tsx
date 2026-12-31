@@ -119,8 +119,8 @@ function History({ handle }: { handle: NodeHandle }) {
       />
       {r.data ? (
         <>
-          <Chart values={r.data.inSpeed ?? []} label="↓ 下行" />
-          <Chart values={r.data.outSpeed ?? []} label="↑ 上行" />
+          <Chart values={r.data.outSpeed ?? []} label="↓ 下行" />
+          <Chart values={r.data.inSpeed ?? []} label="↑ 上行" />
         </>
       ) : (
         <Empty r={r} refresh={() => store.refresh()} />
